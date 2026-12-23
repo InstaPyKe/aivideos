@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fce7f3">
+  <title>ClipFlow AI — Vertical Comedy Downloader</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Clean Standard Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="#workflow" class="brand" id="brandLink" aria-label="ClipFlow AI Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2563eb"/>
+                  <stop offset="0.55" stop-color="#ec4899"/>
+                  <stop offset="1" stop-color="#f43f5e"/>
+                </linearGradient>
+              </defs>
+              <rect width="28" height="28" rx="8" fill="url(#brandGrad)"/>
+              <path d="M11 9.5L19.5 14L11 18.5V9.5Z" fill="#ffffff"/>
+            </svg>
+          </span>
+          <strong class="brand-name">ClipFlow AI</strong>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-btn active" data-view="workflow">Queue</button>
+          <button type="button" class="nav-btn" data-view="feed">Videos</button>
+          <button type="button" class="nav-btn" data-view="sources">Settings</button>
+        </nav>
+
+        <div class="dropdown-wrap">
+          <button type="button" id="profileBtn" class="profile-btn" aria-expanded="false">
+            <span class="avatar" id="userAvatar">?</span>
+            <span class="profile-label" id="userLabel">Sign in</span>
+          </button>
+          <div id="profileMenu" class="dropdown-panel hidden">
+            <div class="dropdown-header" id="profileMenuHeader"><strong>Account</strong></div>
+            <div class="dropdown-body menu-list" id="profileMenuBody"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Organized Main Content -->
+    <main class="app-main">
+      <div id="globalBanner" class="global-banner hidden" role="status"></div>
+      <section id="view-workflow" class="view-section active" aria-label="Download Queue"></section>
+      <section id="view-feed" class="view-section hidden" aria-label="Videos Library"></section>
+      <section id="view-sources" class="view-section hidden" aria-label="Settings"></section>
+    </main>
+
+    <!-- Clean Mobile Bottom Bar -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav-btn active" data-view="workflow">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Queue</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="feed">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Videos</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="sources">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modalRoot" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

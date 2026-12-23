@@ -1,0 +1,10 @@
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "clipflow",
+        "supportEmail": "support@clipflow.com"
+      }
+    }
+  }
+}

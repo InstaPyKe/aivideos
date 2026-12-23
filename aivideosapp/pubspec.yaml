@@ -1,0 +1,38 @@
+name: aivideosapp
+description: ClipFlow AI — Vertical Comedy Video Discovery & Local Phone Downloader for Android and iOS.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: 2.1.5
+  video_player: 2.9.5
+  crypto: ^3.0.5
+  share_plus: ^10.1.2
+  url_launcher: 6.3.1
+  flutter_secure_storage: ^9.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+# Keep platform plugins on Pigeon-based versions to avoid Dart native-assets hook
+# crashes on Windows user directories containing spaces (e.g. C:\Users\SOOQ ELASER).
+dependency_overrides:
+  path_provider_foundation: '>=2.4.0 <2.5.0'
+  video_player_avfoundation: '>=2.6.0 <2.8.0'
+  video_player_android: '>=2.7.0 <2.9.0'
+  url_launcher_ios: '>=6.3.0 <6.4.0'
+  url_launcher_android: '>=6.3.0 <6.3.20'
+
+flutter:
+  uses-material-design: true
